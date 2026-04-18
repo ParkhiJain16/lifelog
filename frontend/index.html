@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LifeLog Environment</title>
+    <link rel = "stylesheet" href = "style.css">
+</head>
+<body>
+    <nav class = "navbar">
+        <div class = "nav-title">🌱 Mirrord</div>
+        <div class = "nav-links">
+            <a href = "index.html" class = "nav-link active">Check-in</a>
+            <a href = "dashboard.html" class = "nav-link">Dashboard</a>
+        </div>
+    </nav>
+
+    <div class = "container">
+        <div class = "card">
+            <div class = "date-row">
+                <div>
+                    <div class = "date-text" id = "today-date"></div>
+                    <div class = "day-text" id = "today-day"></div>
+                </div>
+                <div class = "moon">🌙</div>
+            </div>
+        </div>
+
+        <div class = "card">
+            <div class = "card-title">Today's Tasks</div>
+            <div class="label">Type Your Tasks (comma seperated)</div>
+            <input
+                type = "text"
+                class="input"
+                id="task-input"
+                placeholder="study,gym,etc..."
+                oninput="previewTasks(this.value)"
+            />
+            <div id = "task-preview"></div>
+            <div class = "score-row">
+                <div class = "score-bar">
+                    <div class = "score-fill" id = "score-fill" style = "width: 0%"></div>
+                </div>
+                <div class= "score-text" id = "score-text">0%</div>
+            </div>
+        </div>
+        <div class ="card">
+            <div class= "card-title">Reflection</div>
+            <div class="label">Why did you skip any tasks?</div>
+            <textarea
+                class="input"
+                id="notes"
+                rows="2"
+                placeholder="Was tired, had unexpected work..."
+            ></textarea>
+            <div class="label" style="margin-top: 8px;">Tomorrow's priority</div>
+            <input
+                type="text"
+                class="input"
+                id="tomorrow-priority"
+                placeholder="What is the ONE thing you must do tomorrow?"
+            />
+        </div>
+
+        <button class = "btn-primary" onclick="saveLog()">Save Today's Log</button>
+    </div>
+    <script src = "app.js"></script>
+</body>
+</html>

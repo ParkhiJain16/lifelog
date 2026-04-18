@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel = "stylesheet" href = "style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+</head>
+<body>
+  <nav class = "navbar">
+    <div class = "nav-title">🌱 Mirrord</div>
+    <div class = "nav-links">
+        <a href = "index.html" class = "nav-link">Check-in</a>
+        <a href = "dashboard.html" class = "nav-link active">Dashboard</a>
+    </div> 
+</nav>
+<div class ="container">
+  <div class = "stats-grid">
+    <div class = "stat-card">
+      <div class = "stat-label">Current Streak</div>
+      <div class = "stat-value" id = "current-streak">-</div>
+      <div class = "stat-sub">Days in a row</div>
+    </div>
+    <div class = "stat-card">
+      <div class = "stat-label">Best Streak</div>
+      <div class = "stat-value" id = "best-streak">-</div>
+      <div class = "stat-sub">Days in a row</div>
+    </div>
+    <div class = "stat-card">
+      <div class = "stat-label">Total Days</div>
+      <div class = "stat-value" id = "total-days">-</div>
+      <div class = "stat-sub">Logged So Far</div>
+    </div>
+  </div>
+  <!-- Weekly Chart -->
+  <div class = "card">
+    <div class = "card-title">Last 7 days — productivity score</div>
+    <div style = "position: relative; height: 200px;">
+      <canvas id = "weekly-chart"></canvas>
+    </div>
+  </div>
+  <!-- Activity Grid -->
+  <div class = "card">
+    <div class = "card-title">Activity — all time</div>
+    <div id ="activity-grid" class = "activity-grid"></div>
+    <div class = "activity-legend">
+      <span>Less</span>
+      <div class="legend-box" style="background:#e0e0e0"></div>
+      <div class="legend-box" style="background:#9be9a8"></div>
+      <div class="legend-box" style="background:#40c463"></div>
+      <div class="legend-box" style="background:#30a14e"></div>
+      <div class="legend-box" style="background:#216e39"></div> 
+      <span>More</span>
+    </div>
+  </div>
+  <div class = "card">
+    <div class = "card-title">Habit pattern checker</div>
+    <div style = "display:flex; gap:8px; margin-bottom: 8px;">
+      <input 
+        type="text"
+        class = "input"
+        id="habit-name"
+        placeholder="habit name e.g. gym"
+        style="margin-bottom: 0"
+      />
+      <select class="input" id="habit-day" style="margin-bottom:0">
+        <option value="">Select day</option>
+          <option>Monday</option>
+          <option>Tuesday</option>
+          <option>Wednesday</option>
+          <option>Thursday</option>
+          <option>Friday</option>
+          <option>Saturday</option>
+          <option>Sunday</option>
+      </select>
+      <button class="btn-primary" style="width:auto; padding: 8px 16px;" onclick="checkPattern()">Check</button>
+    </div>
+    <div id="pattern-result" style="font-size:13px; color:#666; margin-top:8px;"></div>
+  </div>
+</div>
+<script src = "dashboard.js"></script>
+</body>
+</html>
